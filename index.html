@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Dorée — Spa de Luxe à Paris</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       VARIABLES & RESET
+    ============================================= */
+    :root {
+      --creme:   #faf7f2;
+      --beige:   #e8ddd0;
+      --or:      #c9a96e;
+      --or-dark: #a8864e;
+      --noir:    #1a1a1a;
+      --sauge:   #7a8c6e;
+      --texte:   #3a3530;
+      --gris:    #6b635c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--creme);
+      color: var(--texte);
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; }
+
+    /* =============================================
+       UTILITAIRES ANIMATIONS
+    ============================================= */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.15s; }
+    .fade-in-delay-2 { transition-delay: 0.3s; }
+    .fade-in-delay-3 { transition-delay: 0.45s; }
+
+    /* =============================================
+       BARRE DE NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(250, 247, 242, 0.97);
+      box-shadow: 0 1px 24px rgba(26,26,26,0.07);
+      padding: 14px 5%;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--or);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-logo:hover { color: var(--or-dark); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--noir);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--or);
+      transition: width 0.35s ease;
+    }
+    .nav-links a:hover { color: var(--or); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Burger menu mobile */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none; border: none;
+    }
+    .burger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--noir);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1800');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.08);
+      transition: transform 0.1s linear;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(26,26,26,0.45) 0%,
+        rgba(201,169,110,0.18) 60%,
+        rgba(26,26,26,0.5) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      animation: heroReveal 1.4s ease forwards;
+    }
+
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: heroReveal 1.2s 0.3s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: heroReveal 1.2s 0.5s ease forwards;
+    }
+
+    .hero-subtitle {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: heroReveal 1.2s 0.7s ease forwards;
+    }
+
+    .btn-or {
+      display: inline-block;
+      padding: 16px 42px;
+      border: 1.5px solid var(--or);
+      color: var(--or);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s ease;
+      opacity: 0;
+      animation: heroReveal 1.2s 0.9s ease forwards;
+    }
+    .btn-or::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--or);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+      z-index: -1;
+    }
+    .btn-or:hover { color: var(--noir); }
+    .btn-or:hover::before { transform: scaleX(1); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: heroReveal 1.2s 1.2s ease forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(201,169,110,0.8), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50%      { opacity: 1;   transform: scaleY(1.1); }
+    }
+
+    /* =============================================
+       SECTIONS — STRUCTURE GÉNÉRALE
+    ============================================= */
+    section { padding: 110px 5%; }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.15;
+      color: var(--noir);
+      margin-bottom: 1.2rem;
+    }
+    .section-sep {
+      width: 50px; height: 1px;
+      background: var(--or);
+      margin: 1.5rem 0 2.5rem;
+    }
+    .section-sep.center { margin: 1.5rem auto 2.5rem; }
+
+    /* =============================================
+       BANDEAU CHIFFRES
+    ============================================= */
+    .bandeau {
+      background: var(--noir);
+      padding: 52px 5%;
+      display: flex;
+      justify-content: center;
+      gap: 6%;
+      flex-wrap: wrap;
+    }
+    .bandeau-item {
+      text-align: center;
+    }
+    .bandeau-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 3rem;
+      color: var(--or);
+      line-height: 1;
+    }
+    .bandeau-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+    }
+
+    /* =============================================
+       SOINS
+    ============================================= */
+    #soins { background: var(--creme); }
+    .soins-header { text-align: center; }
+
+    /* Onglets */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--beige);
+    }
+    .tab-btn {
+      padding: 14px 34px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gris);
+      cursor: pointer;
+      transition: color 0.3s, border-color 0.3s;
+      margin-bottom: -1px;
+    }
+    .tab-btn.active {
+      color: var(--or);
+      border-bottom-color: var(--or);
+    }
+    .tab-btn:hover { color: var(--or); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+
+    .soin-card {
+      background: #fff;
+      padding: 34px 28px;
+      border: 1px solid rgba(201,169,110,0.15);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .soin-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 48px rgba(201,169,110,0.12);
+      border-color: rgba(201,169,110,0.45);
+    }
+    .soin-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+    .soin-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--noir);
+      margin-bottom: 0.6rem;
+    }
+    .soin-desc {
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--gris);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+    .soin-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--beige);
+      padding-top: 1rem;
+    }
+    .soin-duree {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--sauge);
+      text-transform: uppercase;
+    }
+    .soin-prix {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--or);
+    }
+
+    /* =============================================
+       À PROPOS
+    ============================================= */
+    #apropos { background: var(--beige); }
+    .apropos-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .apropos-text p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--texte);
+      margin-bottom: 1.2rem;
+    }
+    .apropos-signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--or);
+      margin-top: 1.5rem;
+    }
+    .apropos-img {
+      position: relative;
+    }
+    .apropos-img img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+    .apropos-img::before {
+      content: '';
+      position: absolute;
+      top: -14px; right: -14px;
+      width: 100%; height: 100%;
+      border: 1.5px solid var(--or);
+      z-index: 0;
+      opacity: 0.45;
+    }
+    .apropos-img img { position: relative; z-index: 1; }
+
+    /* =============================================
+       AVIS
+    ============================================= */
+    #avis { background: var(--creme); text-align: center; }
+    .avis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .avis-card {
+      background: var(--beige);
+      padding: 40px 32px;
+      border-bottom: 2px solid transparent;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .avis-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 50px rgba(201,169,110,0.13);
+      border-bottom-color: var(--or);
+    }
+    .stars { color: var(--or); font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 1.4rem; }
+    .avis-texte {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--texte);
+      margin-bottom: 1.8rem;
+    }
+    .avis-auteur {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--or);
+    }
+
+    /* =============================================
+       CONTACT
+    ============================================= */
+    #contact { background: var(--beige); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    /* Formulaire */
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid rgba(201,169,110,0.25);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.88rem;
+      color: var(--texte);
+      outline: none;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--or); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 17px;
+      background: var(--or);
+      color: var(--noir);
+      border: none;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-submit:hover {
+      background: var(--or-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Infos */
+    .contact-infos { padding-top: 8px; }
+    .info-block { margin-bottom: 2.8rem; }
+    .info-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 0.6rem;
+    }
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: var(--texte);
+    }
+    .info-sep {
+      width: 34px; height: 1px;
+      background: var(--or);
+      margin: 2rem 0;
+      opacity: 0.5;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--noir);
+      padding: 60px 5% 36px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--or);
+      margin-bottom: 1rem;
+    }
+    .footer-phrase {
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.42);
+      margin-bottom: 2rem;
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 2.5rem;
+    }
+    .footer-socials a {
+      color: rgba(255,255,255,0.4);
+      transition: color 0.3s;
+    }
+    .footer-socials a:hover { color: var(--or); }
+    .footer-copy {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.22);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.4rem;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .apropos-inner,
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .apropos-img img { height: 340px; }
+      .tabs { overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; }
+      .tab-btn { padding: 12px 22px; white-space: nowrap; }
+    }
+
+    @media (max-width: 680px) {
+      nav { padding: 18px 5%; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: fixed;
+        top: 0; right: 0;
+        width: 75%; height: 100vh;
+        background: var(--creme);
+        padding: 90px 40px 40px;
+        box-shadow: -8px 0 40px rgba(0,0,0,0.1);
+        transition: transform 0.4s ease;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--beige); font-size: 0.9rem; }
+      .burger { display: flex; }
+      .bandeau { gap: 10%; row-gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 80px 6%; }
+      .soins-header, #avis { text-align: left; }
+      .section-sep.center { margin: 1.5rem 0 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVIGATION
+  ============================================= -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Lumière Dorée</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#soins">Soins</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================
+       HERO
+  ============================================= -->
+  <section class="hero" id="accueil">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Paris — Depuis 2009</p>
+      <h1 class="hero-title">Lumière Dorée</h1>
+      <p class="hero-subtitle">L'art du bien-être à Paris</p>
+      <a href="#contact" class="btn-or">Réserver un soin</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Découvrir</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BANDEAU CHIFFRES
+  ============================================= -->
+  <div class="bandeau">
+    <div class="bandeau-item fade-in">
+      <div class="bandeau-number">15+</div>
+      <div class="bandeau-label">Soins exclusifs</div>
+    </div>
+    <div class="bandeau-item fade-in fade-in-delay-1">
+      <div class="bandeau-number">4 800+</div>
+      <div class="bandeau-label">Clients comblés</div>
+    </div>
+    <div class="bandeau-item fade-in fade-in-delay-2">
+      <div class="bandeau-number">14</div>
+      <div class="bandeau-label">Années d'excellence</div>
+    </div>
+    <div class="bandeau-item fade-in fade-in-delay-3">
+      <div class="bandeau-number">5 ★</div>
+      <div class="bandeau-label">Note moyenne</div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       SOINS
+  ============================================= -->
+  <section id="soins">
+    <div class="soins-header fade-in">
+      <p class="section-label">Notre expertise</p>
+      <h2 class="section-title">Nos Soins</h2>
+      <div class="section-sep center"></div>
+      <p style="max-width:540px;margin:0 auto 3rem;font-size:0.92rem;font-weight:300;line-height:1.8;color:var(--gris);">
+        Chaque soin est une invitation au voyage intérieur, conçu pour éveiller les sens et restaurer l'équilibre corps et esprit.
+      </p>
+    </div>
+
+    <!-- Onglets -->
+    <div class="tabs fade-in fade-in-delay-1">
+      <button class="tab-btn active" data-tab="massages">Massages</button>
+      <button class="tab-btn" data-tab="visage">Soins du visage</button>
+      <button class="tab-btn" data-tab="rituels">Rituels Corps</button>
+    </div>
+
+    <!-- Massages -->
+    <div class="tab-panel active" id="tab-massages">
+      <div class="soin-card fade-in">
+        <div class="soin-icon">🪨</div>
+        <div class="soin-name">Massage aux Pierres Chaudes</div>
+        <p class="soin-desc">Basaltes volcaniques chauffées glissent sur les méridiens pour libérer les tensions profondes et rétablir le flux énergétique.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">90 min</span>
+          <span class="soin-prix">130 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-1">
+        <div class="soin-icon">🌿</div>
+        <div class="soin-name">Massage Ayurvédique</div>
+        <p class="soin-desc">Huiles tièdes infusées d'herbes rares, manœuvres rythmées selon la tradition indienne ancestrale pour un éveil des chakras.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">75 min</span>
+          <span class="soin-prix">115 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-2">
+        <div class="soin-icon">🌸</div>
+        <div class="soin-name">Massage Suédois Signature</div>
+        <p class="soin-desc">Pétrissages longs et enveloppants aux huiles florales de Grasse pour une relaxation profonde et une peau soyeuse.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">60 min</span>
+          <span class="soin-prix">95 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-3">
+        <div class="soin-icon">🏔️</div>
+        <div class="soin-name">Massage Himalayan</div>
+        <p class="soin-desc">Alliance de la chaleur du sel rose de l'Himalaya et de techniques tibétaines pour une détoxification en profondeur.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">90 min</span>
+          <span class="soin-prix">145 €</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soins du visage -->
+    <div class="tab-panel" id="tab-visage">
+      <div class="soin-card fade-in">
+        <div class="soin-icon">✨</div>
+        <div class="soin-name">Soin Éclat Or 24 Carats</div>
+        <p class="soin-desc">Masque à l'or colloïdal et acide hyaluronique pour un teint illuminé et une peau repulpée aux propriétés anti-âge exceptionnelles.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">70 min</span>
+          <span class="soin-prix">160 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-1">
+        <div class="soin-icon">🌺</div>
+        <div class="soin-name">Rituel Pétales de Rose</div>
+        <p class="soin-desc">Infusion de rose de Damas, gommage aux cristaux de quartz rose et masque régénérant à l'huile d'argan précieux.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">60 min</span>
+          <span class="soin-prix">120 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-2">
+        <div class="soin-icon">💧</div>
+        <div class="soin-name">Soin Hydra-Lumière</div>
+        <p class="soin-desc">Protocole longue durée combinant microdermabrasion douce, sérum aux peptides marins et modelage lymphatique facial.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">80 min</span>
+          <span class="soin-prix">135 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-3">
+        <div class="soin-icon">🌙</div>
+        <div class="soin-name">Soin Anti-Âge Précieux</div>
+        <p class="soin-desc">Actifs rares extraits des abysses marins, combinés à une technique de lifting naturel par mésopression pour effacer les signes du temps.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">90 min</span>
+          <span class="soin-prix">180 €</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rituels Corps -->
+    <div class="tab-panel" id="tab-rituels">
+      <div class="soin-card fade-in">
+        <div class="soin-icon">🕯️</div>
+        <div class="soin-name">Rituel Lumière Dorée</div>
+        <p class="soin-desc">Notre signature absolue : gommage au miel et sucre d'or, enveloppement chaud au lait de jument et massage finale à l'huile de néroli.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">120 min</span>
+          <span class="soin-prix">210 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-1">
+        <div class="soin-icon">🌊</div>
+        <div class="soin-name">Enveloppement Algues Marines</div>
+        <p class="soin-desc">Bain de minéraux et d'oligo-éléments marins pour drainer, reminéraliser et sculpter silhouette avec des algues bretonnes vivantes.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">75 min</span>
+          <span class="soin-prix">130 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-2">
+        <div class="soin-icon">🌾</div>
+        <div class="soin-name">Gommage à la Fleur de Sel</div>
+        <p class="soin-desc">Exfoliation rituelle à la fleur de sel de Camargue et aux huiles essentielles de lavande pour une peau renouvelée et éclatante.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">45 min</span>
+          <span class="soin-prix">75 €</span>
+        </div>
+      </div>
+      <div class="soin-card fade-in fade-in-delay-3">
+        <div class="soin-icon">🍃</div>
+        <div class="soin-name">Cérémonie du Thé Vert</div>
+        <p class="soin-desc">Inspiration japonaise : bain de vapeur au matcha, gommage aux feuilles de thé et modelage inspiré des techniques Zen de la sérénité.</p>
+        <div class="soin-meta">
+          <span class="soin-duree">100 min</span>
+          <span class="soin-prix">175 €</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       À PROPOS
+  ============================================= -->
+  <section id="apropos">
+    <div class="apropos-inner">
+      <div class="apropos-text fade-in">
+        <p class="section-label">Notre histoire</p>
+        <h2 class="section-title">Une philosophie<br>du soin holistique</h2>
+        <div class="section-sep"></div>
+        <p>
+          Fondé en 2009 par Isabelle Moreau, ancienne thérapeute formée entre Paris, Bali et Marrakech, 
+          Lumière Dorée est né d'une conviction profonde : le bien-être est un art qui mérite la même 
+          dévotion que la haute couture ou la gastronomie étoilée.
+        </p>
+        <p>
+          Nichés au cœur du 2e arrondissement, nos espaces ont été conçus comme des sanctuaires — 
+          loin du bruit du monde, entre marbre, bois précieux et lumière dorée. Chaque détail est pensé 
+          pour guider votre corps et votre esprit vers un état d'abandon total.
+        </p>
+        <p>
+          Notre philosophie puise aux sources des traditions orientales et méditerranéennes, sublimées 
+          par l'excellence française. Nos thérapeutes, formés aux quatre coins du monde, maîtrisent 
+          des techniques rares que vous ne trouverez nulle part ailleurs à Paris.
+        </p>
+        <p class="apropos-signature">— Isabelle Moreau, Fondatrice</p>
+      </div>
+      <div class="apropos-img fade-in fade-in-delay-1">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=900" alt="Ambiance Lumière Dorée" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       AVIS CLIENTS
+  ============================================= -->
+  <section id="avis">
+    <p class="section-label fade-in">Témoignages</p>
+    <h2 class="section-title fade-in fade-in-delay-1">Ce que disent nos clientes</h2>
+    <div class="section-sep center fade-in fade-in-delay-2"></div>
+
+    <div class="avis-grid">
+      <div class="avis-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="avis-texte">
+          « Le rituel Lumière Dorée a été une révélation. Je suis ressortie transformée — une peau de velours 
+          et un état de grâce que je n'avais jamais connu. Isabelle et son équipe ont ce don rare de faire 
+          sentir chaque cliente unique. »
+        </p>
+        <p class="avis-auteur">Camille R.</p>
+      </div>
+      <div class="avis-card fade-in fade-in-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="avis-texte">
+          « J'ai découvert ce spa sur recommandation d'une amie, et j'y reviens chaque mois depuis deux ans. 
+          Le soin anti-âge précieux a littéralement changé ma peau. L'espace est d'une beauté absolue, 
+          on s'y sent comme dans un rêve. »
+        </p>
+        <p class="avis-auteur">Sophie L.</p>
+      </div>
+      <div class="avis-card fade-in fade-in-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="avis-texte">
+          « Mon cadeau d'anniversaire le plus mémorable. Le massage ayurvédique m'a transportée dans 
+          un état de sérénité absolue. La thérapeute connaissait mon corps mieux que moi. 
+          Un luxe que je m'offre désormais chaque saison. »
+        </p>
+        <p class="avis-auteur">Margaux V.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT
+  ============================================= -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <p class="section-label fade-in">Réservation</p>
+        <h2 class="section-title fade-in fade-in-delay-1">Confirmez<br>votre moment</h2>
+        <div class="section-sep fade-in fade-in-delay-2"></div>
+
+        <form id="reservationForm" class="fade-in fade-in-delay-2">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" placeholder="Votre prénom" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="votre@email.fr" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="soin">Soin souhaité</label>
+            <select id="soin">
+              <option value="">— Choisir un soin —</option>
+              <optgroup label="Massages">
+                <option>Massage aux Pierres Chaudes (90 min — 130 €)</option>
+                <option>Massage Ayurvédique (75 min — 115 €)</option>
+                <option>Massage Suédois Signature (60 min — 95 €)</option>
+                <option>Massage Himalayan (90 min — 145 €)</option>
+              </optgroup>
+              <optgroup label="Soins du visage">
+                <option>Soin Éclat Or 24 Carats (70 min — 160 €)</option>
+                <option>Rituel Pétales de Rose (60 min — 120 €)</option>
+                <option>Soin Hydra-Lumière (80 min — 135 €)</option>
+                <option>Soin Anti-Âge Précieux (90 min — 180 €)</option>
+              </optgroup>
+              <optgroup label="Rituels Corps">
+                <option>Rituel Lumière Dorée (120 min — 210 €)</option>
+                <option>Enveloppement Algues Marines (75 min — 130 €)</option>
+                <option>Gommage à la Fleur de Sel (45 min — 75 €)</option>
+                <option>Cérémonie du Thé Vert (100 min — 175 €)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date souhaitée</label>
+              <input type="date" id="date" required />
+            </div>
+            <div class="form-group">
+              <label for="heure">Heure</label>
+              <input type="time" id="heure" min="09:00" max="20:00" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">Confirmer ma réservation</button>
+        </form>
+
+        <div id="formSuccess" style="display:none; margin-top:1.5rem; padding:20px 24px; background:#fff; border-left:3px solid var(--or);">
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--texte);">
+            Merci pour votre réservation. Isabelle et son équipe vous contacteront dans les 24 heures pour confirmer votre moment de bien-être.
+          </p>
+        </div>
+      </div>
+
+      <!-- Infos -->
+      <div class="contact-infos fade-in fade-in-delay-1">
+        <div class="info-block">
+          <p class="info-label">Adresse</p>
+          <p class="info-value">8 rue de la Paix<br>Paris 2e arrondissement</p>
+        </div>
+        <div class="info-sep"></div>
+        <div class="info-block">
+          <p class="info-label">Téléphone</p>
+          <p class="info-value">+33 (0)1 42 66 10 20</p>
+        </div>
+        <div class="info-sep"></div>
+        <div class="info-block">
+          <p class="info-label">Horaires d'ouverture</p>
+          <p class="info-value">
+            Lundi – Samedi<br>
+            <span style="color:var(--or);">9h – 20h</span><br><br>
+            Dimanche<br>
+            <span style="color:var(--or);">10h – 18h</span>
+          </p>
+        </div>
+        <div class="info-sep"></div>
+        <div class="info-block">
+          <p class="info-label">Accès</p>
+          <p class="info-value" style="font-size:0.9rem;">Métro Opéra (Lignes 3, 7, 8)<br>Parking Vendôme à 200m</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="footer-logo">Lumière Dorée</div>
+    <p class="footer-phrase">Prenez soin de vous, vous le méritez.</p>
+    <div class="footer-socials">
+      <!-- Instagram SVG -->
+      <a href="#" aria-label="Instagram">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <!-- Facebook SVG -->
+      <a href="#" aria-label="Facebook">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <!-- Pinterest SVG -->
+      <a href="#" aria-label="Pinterest">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.89 1.54 1.89 1.85 0 3.09-2.37 3.09-5.17 0-2.14-1.44-3.64-3.49-3.64-2.38 0-3.77 1.78-3.77 3.63 0 .72.28 1.49.62 1.91.07.08.08.15.06.24-.06.26-.2.82-.23.93-.04.15-.13.18-.3.11-1.12-.52-1.82-2.17-1.82-3.49 0-2.84 2.06-5.45 5.94-5.45 3.12 0 5.54 2.22 5.54 5.19 0 3.1-1.95 5.59-4.66 5.59-.91 0-1.77-.47-2.06-1.03l-.56 2.09c-.2.78-.75 1.75-1.12 2.34.84.26 1.74.4 2.66.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+        </svg>
+      </a>
+    </div>
+    <p class="footer-copy">© 2025 Lumière Dorée — Spa de luxe à Paris. Tous droits réservés.</p>
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    // --- Navbar scroll ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // --- Parallaxe Hero ---
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY < window.innerHeight) {
+        heroBg.style.transform = `scale(1.08) translateY(${scrollY * 0.28}px)`;
+      }
+    });
+
+    // --- Burger menu mobile ---
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // --- Onglets Soins ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // --- Apparition au scroll (IntersectionObserver) ---
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // --- Formulaire ---
+    document.getElementById('reservationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
